@@ -5,18 +5,19 @@ import {useWindowedAudioData, visualizeAudio} from '@remotion/media-utils';
 const AUDIO = staticFile('song.wav');
 
 const getSectionBoost = (seconds: number) => {
-  if (seconds < 15.9) return 0.54;
-  if (seconds < 44.4) return 0.72;
-  if (seconds < 57.8) return 0.90;
-  if (seconds < 90.5) return 1.12;
-  if (seconds < 119.8) return 0.76;
-  if (seconds < 133.3) return 0.92;
-  if (seconds < 163.0) return 1.16;
-  if (seconds < 180.2) return 0.78;
-  if (seconds < 198.1) return 0.72;
-  if (seconds < 231.7) return 1.30;
-  if (seconds < 245.5) return 0.80;
-  return 0.46;
+  if (seconds < 14.615) return 0.65;
+  if (seconds < 35.64) return 0.78;
+  if (seconds < 53.591) return 0.94;
+  if (seconds < 73.8) return 1.16;
+  if (seconds < 92.706) return 0.85;
+  if (seconds < 113.382) return 0.80;
+  if (seconds < 131.359) return 0.95;
+  if (seconds < 152.173) return 1.18;
+  if (seconds < 190.604) return 1.24;
+  if (seconds < 201.9) return 0.82;
+  if (seconds < 225.884) return 1.30;
+  if (seconds < 260.583) return 0.72;
+  return 0.55;
 };
 
 const average = (values: number[]) => {
@@ -55,7 +56,7 @@ export const AudioSpectrum: React.FC = () => {
 
   const cx = 960;
   const cy = 470;
-  const baseRadius = 355;
+  const baseRadius = 318;
 
   return (
     <svg
@@ -107,8 +108,6 @@ export const AudioSpectrum: React.FC = () => {
           midEnergy * midWeight +
           highEnergy * highWeight;
 
-        const microPulse = 0.94 + ((groupIndex % 5) * 0.025);
-
         const groupPulse = 0.92 + ((groupIndex % 6) * 0.022);
 
         const reactiveEnergy =
@@ -123,11 +122,10 @@ export const AudioSpectrum: React.FC = () => {
           Math.max(baseBreath, reactiveEnergy * 3.35 * boost),
         );
 
-        // Slightly longer than the previous Vol.04 pass.
-        const totalLength = 18 + amplitude * 154;
-
-        const inner = baseRadius - totalLength * (0.34 + amplitude * 0.08);
-        const outer = baseRadius + totalLength * (0.66 - amplitude * 0.08);
+        // YBS Circular Spectrum 2.1: fixed inner radius, outward-only motion.
+        const totalLength = 18 + amplitude * 118;
+        const inner = baseRadius;
+        const outer = baseRadius + totalLength;
 
         const x1 = cx + Math.cos(angle) * inner;
         const y1 = cy + Math.sin(angle) * inner;
@@ -145,7 +143,7 @@ export const AudioSpectrum: React.FC = () => {
             y2={y2}
             stroke={`rgba(244,244,238,${alpha})`}
             strokeWidth={1.9 + amplitude * 2.1}
-            strokeLinecap="round"
+            strokeLinecap="butt"
             filter="url(#spectrumGlow)"
           />
         );
