@@ -9,7 +9,7 @@ const DURATION_SECONDS = 289.2;
 
 const defaultProps = {
   title: '未來到了，而我還在往前',
-  series: '未來系列 FINAL Vol.06',
+  series: '未來系列 FINAL Vol.05',
   artist: 'Yun',
 };
 
