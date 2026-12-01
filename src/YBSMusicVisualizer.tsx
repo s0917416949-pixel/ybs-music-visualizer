@@ -23,11 +23,11 @@ export const YBSMusicVisualizer: React.FC<{
   const {fps} = useVideoConfig();
   const seconds = frame / fps;
 
-  // Vol.04 moves from quiet reflection toward warmer understanding.
+  // FINAL: a brighter journey, rhythmic bridge, and open sunrise finish.
   const understandingGlow = interpolate(
     seconds,
-    [0, 44, 58, 90, 120, 133, 163, 180, 198, 232, 257.2],
-    [0.07, 0.09, 0.15, 0.19, 0.14, 0.20, 0.23, 0.15, 0.25, 0.38, 0.30],
+    [0, 35.64, 53.591, 73.8, 113.382, 131.359, 152.173, 190.604, 201.9, 225.884, 289.2],
+    [0.22, 0.24, 0.32, 0.35, 0.28, 0.37, 0.42, 0.38, 0.48, 0.52, 0.42],
     {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
@@ -36,35 +36,42 @@ export const YBSMusicVisualizer: React.FC<{
 
   const reflectionDim = interpolate(
     seconds,
-    [160, 166, 180, 196, 198],
-    [0, 0.12, 0.18, 0.24, 0],
+    [190.604, 193, 198, 201, 201.9],
+    [0, 0.04, 0.09, 0.11, 0],
     {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     },
   );
 
-  const finalBloom = interpolate(seconds, [196, 198, 218, 232], [0, 0.06, 0.24, 0.34], {
+  const finalBloom = interpolate(seconds, [198, 201.9, 219, 225.884], [0, 0.08, 0.28, 0.38], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const spectrumOpacity = interpolate(seconds, [0, 0.8, 250.0, 257.0], [0.86, 1, 1, 0], {
+  const bridgeGlow = interpolate(seconds, [151.5, 152.173, 189.8, 190.955], [0, 1, 1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const ambientDrift = interpolate(frame, [0, 257.2 * fps], [-1.2, 1.8], {
+  const bridgePulse = bridgeGlow * (0.5 + 0.5 * Math.sin(seconds * Math.PI * 2 * (99 / 60) / 2));
+
+  const spectrumOpacity = interpolate(seconds, [0, 0.8, 276, 288.8], [0.86, 1, 1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const backgroundScale = interpolate(seconds, [0, 257.2], [1.12, 1.17], {
+  const ambientDrift = interpolate(frame, [0, 289.2 * fps], [-1.2, 1.8], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const backgroundX = interpolate(seconds, [0, 257.2], [-0.8, 1.4], {
+  const backgroundScale = interpolate(seconds, [0, 289.2], [1.12, 1.17], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const backgroundX = interpolate(seconds, [0, 289.2], [-0.8, 1.4], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -73,7 +80,7 @@ export const YBSMusicVisualizer: React.FC<{
     <AbsoluteFill style={{backgroundColor: '#0c1018', overflow: 'hidden', fontFamily: ybsFontFamily}}>
       <Audio src={staticFile('song.wav')} />
 
-      {/* Warm dusk / cool shadow foundation */}
+      {/* Warm sunrise / blue shadow foundation */}
       <AbsoluteFill
         style={{
           background: `linear-gradient(135deg,
@@ -94,7 +101,7 @@ export const YBSMusicVisualizer: React.FC<{
             height: '100%',
             objectFit: 'cover',
             transform: `translateX(${backgroundX}%) scale(${backgroundScale})`,
-            filter: `blur(20px) brightness(${0.42 + understandingGlow * 0.10 - reflectionDim * 0.08}) saturate(${0.78 + understandingGlow * 0.16}) contrast(1.04)`,
+            filter: `blur(20px) brightness(${0.48 + understandingGlow * 0.14 - reflectionDim * 0.08}) saturate(${0.78 + understandingGlow * 0.16}) contrast(1.04)`,
             opacity: 0.68,
           }}
         />
@@ -115,7 +122,7 @@ export const YBSMusicVisualizer: React.FC<{
         }}
       />
 
-      {/* Bridge and FINAL-before become quieter before the last chorus opens. */}
+      {/* Brief pre-final breathing space before the last chorus opens. */}
       <AbsoluteFill
         style={{
           background: `linear-gradient(180deg,
@@ -124,6 +131,14 @@ export const YBSMusicVisualizer: React.FC<{
             rgba(7,8,13,0.48) 100%)`,
         }}
       />
+
+      {/* Subtle warm/cool rhythmic accent during the R&B bridge. */}
+      <AbsoluteFill style={{
+        background: 'radial-gradient(ellipse at 50% 43%, rgba(246,177,99,0.17), rgba(83,116,176,0.08) 46%, transparent 72%)',
+        opacity: bridgeGlow * 0.35 + bridgePulse * 0.25,
+        mixBlendMode: 'screen',
+        pointerEvents: 'none',
+      }} />
 
       <div
         style={{
@@ -144,7 +159,7 @@ export const YBSMusicVisualizer: React.FC<{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            transform: 'scale(1.015)',
+            transform: 'scale(1.025)',
             filter: `brightness(${0.98 + finalBloom * 0.08}) saturate(${0.98 + understandingGlow * 0.08})`,
             display: 'block',
           }}
