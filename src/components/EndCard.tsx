@@ -6,10 +6,10 @@ export const EndCard: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const seconds = frame / fps;
-  const start = 247.0;
+  const start = 276.0;
   if (seconds < start) return null;
 
-  const opacity = interpolate(seconds, [247.0, 247.8, 255.8, 257.1], [0, 1, 1, 0], {
+  const opacity = interpolate(seconds, [276.0, 277.0, 287.5, 289.1], [0, 1, 1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.bezier(0.16, 1, 0.3, 1),
@@ -33,9 +33,9 @@ export const EndCard: React.FC = () => {
       }}
     >
       <div style={{fontSize: 54, lineHeight: 1.55, letterSpacing: '0.08em', fontWeight: 600}}>
-        不是所有答案
+        我現在踏出去的每一步
         <br />
-        都要現在明白
+        都是未來
       </div>
       <div style={{fontSize: 30, letterSpacing: '0.35em', marginTop: 38, opacity: 0.9}}>Yun</div>
     </div>
