@@ -5,11 +5,11 @@ import {YBSMusicVisualizerImage} from './YBSMusicVisualizerImage';
 import {YBSMusicVisualizerC} from './YBSMusicVisualizerC';
 
 const FPS = 30;
-const DURATION_SECONDS = 257.2;
+const DURATION_SECONDS = 289.2;
 
 const defaultProps = {
-  title: '有些答案 要走遠以後才看得見',
-  series: '未來系列 Vol.04',
+  title: '未來到了，而我還在往前',
+  series: '未來系列 FINAL Vol.06',
   artist: 'Yun',
 };
 
