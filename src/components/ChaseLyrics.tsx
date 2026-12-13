@@ -46,6 +46,12 @@ export const ChaseLyrics: React.FC = () => {
 
   if (!active) return null;
 
+  // A bilingual SRT uses one Chinese line followed by one English line.
+  // Keep the original single-language layout when only Chinese is supplied.
+  const lines = active.text.trim().replace(/。+$/gm, '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const chinese = lines[0] ?? '';
+  const english = lines.slice(1).join(' ');
+  const bilingual = Boolean(english);
   const local = nowMs - active.startMs;
   const duration = Math.max(1, active.endMs - active.startMs);
   const fade = Math.min(150, duration * 0.23);
@@ -71,13 +77,13 @@ export const ChaseLyrics: React.FC = () => {
         position: 'absolute',
         left: 270,
         right: 270,
-        bottom: 62,
+        bottom: bilingual ? 36 : 62,
         textAlign: 'center',
         opacity,
         translate: `0 ${lift}px`,
         fontFamily: ybsFontFamily,
-        fontSize: 48,
-        lineHeight: 1.48,
+        fontSize: bilingual ? 44 : 48,
+        lineHeight: bilingual ? 1.2 : 1.48,
         fontWeight: 600,
         letterSpacing: '0.05em',
         color: 'rgba(248,248,244,0.98)',
@@ -85,7 +91,21 @@ export const ChaseLyrics: React.FC = () => {
         whiteSpace: 'pre-wrap',
       }}
     >
-      {active.text.trim().replace(/。+$/gm, '')}
+      {bilingual ? (
+        <>
+          <div>{chinese}</div>
+          <div style={{
+            marginTop: 5,
+            fontFamily: 'Arial, sans-serif',
+            fontSize: 26,
+            fontWeight: 500,
+            lineHeight: 1.22,
+            letterSpacing: '0.015em',
+            color: 'rgba(220,232,246,0.96)',
+            whiteSpace: 'normal',
+          }}>{english}</div>
+        </>
+      ) : chinese}
     </div>
   );
 };
