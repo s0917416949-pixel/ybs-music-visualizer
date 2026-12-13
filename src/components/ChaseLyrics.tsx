@@ -85,7 +85,7 @@ export const ChaseLyrics: React.FC = () => {
         whiteSpace: 'pre-wrap',
       }}
     >
-      {active.text.trim()}
+      {active.text.trim().replace(/。+$/gm, '')}
     </div>
   );
 };
